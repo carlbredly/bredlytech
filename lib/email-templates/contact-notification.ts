@@ -90,7 +90,7 @@ export function buildContactNotificationHtml(f: ContactNotificationFields): stri
                 </tr>
                 <tr>
                   <td style="padding:28px 28px 24px;">
-                    <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#f8fafc;">${escapeHtml(SITE_NAME)}</p>
+                    <p style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#f8fafc;">${escapeHtml(SITE_NAME)}</p>
                     <p style="margin:8px 0 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#94a3b8;">Notification — Formulaire contact</p>
                   </td>
                 </tr>

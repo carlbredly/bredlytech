@@ -1,12 +1,15 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Eye, EyeOff, Loader2, Lock } from "lucide-react";
 
 export default function AdminLoginForm() {
   const router = useRouter();
   const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -35,53 +38,88 @@ export default function AdminLoginForm() {
   }
 
   return (
-    <form
-      onSubmit={onSubmit}
-      className="w-full max-w-sm space-y-6 rounded-2xl border border-edge bg-surface p-8 shadow-xl"
-    >
-      <div>
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent mb-2">
-          Admin
-        </p>
-        <h1 className="font-serif text-2xl font-bold text-snow tracking-tight">
-          Connexion
-        </h1>
-        <p className="mt-2 font-sans text-sm text-muted">
-          Accès aux messages du formulaire contact.
-        </p>
-      </div>
-      <div className="input-field">
-        <label htmlFor="admin-password">Mot de passe</label>
-        <input
-          id="admin-password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          className="w-full"
-        />
-      </div>
-      {error && (
-        <p className="font-mono text-[11px] text-red-400" role="alert">
-          {error}
-        </p>
-      )}
-      <button
-        type="submit"
-        disabled={loading || !password}
-        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent text-white font-sans font-semibold text-sm rounded-xl hover:bg-accent-glow disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-      >
-        {loading ? (
-          <>
-            <Loader2 size={16} className="animate-spin" />
-            Connexion…
-          </>
-        ) : (
-          "Se connecter"
+    <div className="w-full max-w-sm">
+      <Image
+        src="/logo-bretech.png"
+        alt="Bredly Technologies"
+        width={163}
+        height={27}
+        className="mb-10 h-7 w-auto lg:hidden"
+        priority
+      />
+
+      <span className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl border border-edge bg-surface text-accent shadow-card">
+        <Lock size={18} />
+      </span>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-snow">Connexion</h1>
+      <p className="mt-1 font-sans text-sm text-muted">
+        Entrez votre mot de passe administrateur pour continuer.
+      </p>
+
+      <form onSubmit={onSubmit} className="mt-8 space-y-5">
+        <div>
+          <label htmlFor="admin-password" className="mb-1.5 block font-sans text-sm font-medium text-snow">
+            Mot de passe
+          </label>
+          <div className="relative">
+            <input
+              id="admin-password"
+              name="password"
+              type={show ? "text" : "password"}
+              autoComplete="current-password"
+              autoFocus
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              placeholder="••••••••"
+              className="h-11 w-full rounded-lg border border-edge bg-surface px-3 pr-10 font-sans text-sm text-snow placeholder:text-dim focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/20"
+            />
+            <button
+              type="button"
+              onClick={() => setShow((s) => !s)}
+              className="absolute right-2 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-dim hover:text-snow"
+              aria-label={show ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+            >
+              {show ? <EyeOff size={16} /> : <Eye size={16} />}
+            </button>
+          </div>
+        </div>
+
+        {error && (
+          <div
+            className="flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2.5 font-sans text-sm text-red-300"
+            role="alert"
+          >
+            <AlertCircle size={15} className="shrink-0" />
+            {error}
+          </div>
         )}
-      </button>
-    </form>
+
+        <button
+          type="submit"
+          disabled={loading || !password}
+          className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 font-sans text-sm font-semibold text-white shadow-glow transition-colors hover:bg-accent-glow disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+        >
+          {loading ? (
+            <>
+              <Loader2 size={16} className="animate-spin" />
+              Connexion…
+            </>
+          ) : (
+            <>
+              Se connecter
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+            </>
+          )}
+        </button>
+      </form>
+
+      <Link
+        href="/"
+        className="mt-10 inline-flex items-center gap-1.5 font-sans text-xs text-dim hover:text-muted"
+      >
+        <ArrowLeft size={13} /> Retour au site
+      </Link>
+    </div>
   );
 }

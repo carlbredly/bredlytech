@@ -52,20 +52,18 @@ export default function AboutPage() {
       <section className="pt-40 pb-20 px-6 lg:px-8" aria-labelledby="about-title">
         <div className="max-w-8xl mx-auto">
           <ScrollReveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mb-5">
-              Who We Are
-            </p>
+            <span className="eyebrow mb-6">Who We Are</span>
             <h1
               id="about-title"
-              className="font-serif font-bold text-snow leading-[1.04]"
+              className="font-display font-semibold text-snow leading-[1.02]"
               style={{
-                fontSize: "clamp(3rem, 8vw, 7rem)",
-                letterSpacing: "-0.03em",
+                fontSize: "clamp(2.75rem, 7vw, 5.5rem)",
+                letterSpacing: "-0.04em",
               }}
             >
               Built by engineers.
               <br />
-              <span className="font-display italic text-accent">
+              <span className="text-gradient">
                 Driven by craft.
               </span>
             </h1>
@@ -82,10 +80,10 @@ export default function AboutPage() {
             <ScrollReveal direction="left">
               <h2
                 id="intro-heading"
-                className="font-serif font-bold text-snow leading-tight"
+                className="font-display font-semibold text-snow leading-tight"
                 style={{
                   fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)",
-                  letterSpacing: "-0.03em",
+                  letterSpacing: "-0.04em",
                 }}
               >
                 We are a team of engineers and designers obsessed with building
@@ -126,25 +124,23 @@ export default function AboutPage() {
 
       {/* ── Mission Statement ─────────────────────────────── */}
       <section
-        className="py-[100px] md:py-[140px] px-6 lg:px-8 bg-surface/30"
+        className="py-[100px] md:py-[140px] px-6 lg:px-8 bg-surface border-y border-edge"
         aria-labelledby="mission-heading"
       >
         <div className="max-w-8xl mx-auto">
           <ScrollReveal>
             <div className="max-w-5xl mx-auto text-center">
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mb-8">
-                Our Mission
-              </p>
+              <span className="eyebrow mb-6">Our Mission</span>
               <h2
                 id="mission-heading"
-                className="font-serif font-bold text-snow leading-[1.1]"
+                className="font-display font-semibold text-snow leading-[1.1]"
                 style={{
                   fontSize: "clamp(2rem, 5vw, 4.5rem)",
-                  letterSpacing: "-0.03em",
+                  letterSpacing: "-0.04em",
                 }}
               >
                 &ldquo;To help businesses grow through technology that is{" "}
-                <span className="font-display italic text-accent">
+                <span className="text-gradient">
                   powerful, scalable,
                 </span>{" "}
                 and beautifully crafted.&rdquo;
@@ -163,7 +159,7 @@ export default function AboutPage() {
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
                   <div
-                    className="font-serif font-bold text-snow mb-2"
+                    className="font-display font-semibold text-gradient mb-2"
                     style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)", letterSpacing: "-0.04em" }}
                   >
                     {stat.value}
@@ -184,15 +180,13 @@ export default function AboutPage() {
       <section className="py-[100px] md:py-[120px] px-6 lg:px-8" aria-labelledby="founder-heading">
         <div className="max-w-8xl mx-auto">
           <ScrollReveal className="mb-16">
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mb-4">
-              The Founder
-            </p>
+            <span className="eyebrow mb-6">The Founder</span>
             <h2
               id="founder-heading"
-              className="font-serif font-bold text-snow"
+              className="font-display font-semibold text-snow"
               style={{
                 fontSize: "clamp(2rem, 4.5vw, 3.5rem)",
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.04em",
               }}
             >
               Meet the person behind the work.
@@ -203,25 +197,25 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
             {/* Avatar card */}
             <ScrollReveal direction="left" className="md:col-span-4">
-              <div className="relative border border-edge bg-surface rounded-2xl p-10 overflow-hidden">
+              <div className="relative border border-edge bg-surface rounded-3xl p-10 overflow-hidden shadow-card">
                 {/* Top gradient border */}
                 <div
                   className="absolute top-0 left-0 right-0 h-px"
                   style={{
                     background:
-                      "linear-gradient(to right, var(--color-blue), transparent)",
+                      "linear-gradient(to right, var(--color-blue), var(--color-violet), transparent)",
                   }}
                   aria-hidden="true"
                 />
                 {/* Avatar */}
-                <div className="w-20 h-20 rounded-full bg-accent/10 border border-accent/25 flex items-center justify-center mb-8">
-                  <span className="font-serif text-3xl font-bold text-accent/60">
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-accent to-accent-2 shadow-glow flex items-center justify-center mb-8">
+                  <span className="font-display text-2xl font-bold text-white tracking-tight">
                     CB
                   </span>
                 </div>
                 <h3
-                  className="font-serif font-bold text-snow mb-1 leading-tight"
-                  style={{ fontSize: "1.6rem", letterSpacing: "-0.03em" }}
+                  className="font-display font-semibold text-snow mb-1 leading-tight"
+                  style={{ fontSize: "1.6rem", letterSpacing: "-0.04em" }}
                 >
                   Carl Bredly
                 </h3>
@@ -233,7 +227,7 @@ export default function AboutPage() {
                     href="https://www.instagram.com/carlbredly.raw/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[10px] uppercase tracking-wider text-muted border border-edge rounded-lg px-3 py-1.5 hover:text-snow hover:border-accent/40 transition-all duration-200"
+                    className="font-mono text-[10px] uppercase tracking-wider text-muted border border-edge rounded-full px-3.5 py-1.5 hover:text-snow hover:border-accent/40 transition-all duration-200"
                   >
                     Instagram →
                   </a>
@@ -271,7 +265,7 @@ export default function AboutPage() {
               <div className="mt-10">
                 <Link
                   href="/contact"
-                  className="btn-shimmer group inline-flex items-center gap-2.5 px-8 py-3.5 bg-accent text-white font-sans font-semibold text-sm rounded-xl hover:bg-accent-glow transition-colors duration-200"
+                  className="btn-primary btn-shimmer group"
                 >
                   Get in Touch
                   <ArrowRight
@@ -289,20 +283,18 @@ export default function AboutPage() {
 
       {/* ── Values ────────────────────────────────────────── */}
       <section
-        className="py-[100px] md:py-[120px] px-6 lg:px-8 bg-surface/30"
+        className="py-[100px] md:py-[120px] px-6 lg:px-8 bg-surface border-y border-edge"
         aria-labelledby="values-heading"
       >
         <div className="max-w-8xl mx-auto">
           <ScrollReveal className="mb-16">
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mb-4">
-              How We Operate
-            </p>
+            <span className="eyebrow mb-6">How We Operate</span>
             <h2
               id="values-heading"
-              className="font-serif font-bold text-snow"
+              className="font-display font-semibold text-snow"
               style={{
                 fontSize: "clamp(2rem, 4.5vw, 3.5rem)",
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.04em",
               }}
             >
               Our values.
@@ -312,12 +304,12 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {values.map(({ icon: Icon, title, body }, i) => (
               <ScrollReveal key={title} delay={i * 0.08}>
-                <div className="group h-full border border-edge bg-surface rounded-2xl p-10 hover:border-accent/35 transition-all duration-300">
-                  <div className="mb-6 w-11 h-11 flex items-center justify-center border border-edge rounded-xl bg-white/[0.03] group-hover:border-accent/35 group-hover:bg-accent/8 transition-all duration-300">
-                    <Icon size={16} className="text-accent" />
+                <div className="group h-full border border-edge bg-surface rounded-3xl p-10 shadow-card hover:-translate-y-[3px] hover:border-accent/25 hover:shadow-card-hover transition-all duration-300">
+                  <div className="icon-tile mb-6">
+                    <Icon size={18} strokeWidth={1.75} />
                   </div>
                   <h3
-                    className="font-serif text-xl font-bold text-snow mb-3 tracking-tight"
+                    className="font-display text-xl font-semibold text-snow mb-3 tracking-tight"
                     style={{ letterSpacing: "-0.02em" }}
                   >
                     {title}
@@ -337,10 +329,10 @@ export default function AboutPage() {
         <div className="max-w-2xl mx-auto">
           <ScrollReveal>
             <h2
-              className="font-serif font-bold text-snow mb-5"
+              className="font-display font-semibold text-snow mb-5"
               style={{
                 fontSize: "clamp(2rem, 5vw, 4rem)",
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.04em",
               }}
             >
               Let&apos;s work together.
@@ -351,7 +343,7 @@ export default function AboutPage() {
             </p>
             <Link
               href="/contact"
-              className="btn-shimmer group inline-flex items-center gap-2.5 px-10 py-4 bg-accent text-white font-sans font-semibold text-base rounded-xl hover:bg-accent-glow transition-colors duration-200"
+              className="btn-primary btn-shimmer group !px-8 !py-4 !text-base"
             >
               Start a Conversation
               <ArrowRight

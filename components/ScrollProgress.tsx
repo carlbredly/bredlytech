@@ -7,7 +7,7 @@ export default function ScrollProgress() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-[2px] bg-accent z-[300] origin-left"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent to-accent-2 z-[300] origin-left"
       style={{ scaleX: scrollYProgress }}
       aria-hidden="true"
     />

@@ -137,7 +137,7 @@ function CookieBanner({
       aria-describedby="cookie-consent-desc"
       className="fixed bottom-0 left-0 right-0 z-[10000] p-4 md:p-6 pointer-events-none"
     >
-      <div className="max-w-4xl mx-auto pointer-events-auto border border-edge bg-surface/95 backdrop-blur-md rounded-2xl shadow-2xl p-5 md:p-6 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+      <div className="max-w-4xl mx-auto pointer-events-auto border border-white/10 bg-surface/80 backdrop-blur-xl rounded-3xl shadow-2xl p-5 md:p-6 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
         <div className="flex-1 min-w-0">
           <p
             id="cookie-consent-title"
@@ -158,14 +158,14 @@ function CookieBanner({
           <button
             type="button"
             onClick={onEssentialOnly}
-            className="font-sans text-sm font-medium px-5 py-2.5 rounded-xl border border-edge text-muted hover:text-snow hover:border-accent/40 transition-colors duration-200"
+            className="font-sans text-sm font-medium px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.04] text-muted hover:text-snow hover:border-white/25 transition-colors duration-200"
           >
             Essential only
           </button>
           <button
             type="button"
             onClick={onAcceptAll}
-            className="font-sans text-sm font-semibold px-5 py-2.5 rounded-xl bg-accent text-white hover:bg-accent-glow transition-colors duration-200"
+            className="font-sans text-sm font-semibold px-5 py-2.5 rounded-full bg-white text-bg hover:bg-blue-50 transition-colors duration-200"
           >
             Accept all
           </button>

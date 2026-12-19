@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Admin — Bredly",
+  title: { absolute: "Admin — Bredly Technologies" },
   robots: { index: false, follow: false },
 };
 
@@ -10,7 +10,5 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <div className="min-h-screen bg-bg text-snow">{children}</div>
-  );
+  return <div className="min-h-screen bg-bg text-snow">{children}</div>;
 }

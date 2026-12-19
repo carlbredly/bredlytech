@@ -145,20 +145,18 @@ export default function ServicesPage() {
       >
         <div className="max-w-8xl mx-auto">
           <ScrollReveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mb-5">
-              What We Offer
-            </p>
+            <span className="eyebrow mb-6">What We Offer</span>
             <h1
               id="page-title"
-              className="font-serif font-bold text-snow leading-[1.04]"
+              className="font-display font-semibold text-snow leading-[1.02]"
               style={{
-                fontSize: "clamp(3rem, 8vw, 7rem)",
-                letterSpacing: "-0.03em",
+                fontSize: "clamp(2.75rem, 7vw, 5.5rem)",
+                letterSpacing: "-0.04em",
               }}
             >
               Services built
               <br />
-              <span className="font-display italic text-accent">
+              <span className="text-gradient">
                 for impact.
               </span>
             </h1>
@@ -177,7 +175,7 @@ export default function ServicesPage() {
         <section
           key={service.id}
           id={service.id}
-          className={`py-[80px] md:py-[120px] px-6 lg:px-8 ${idx % 2 !== 0 ? "bg-surface/40" : ""}`}
+          className={`py-[80px] md:py-[120px] px-6 lg:px-8 ${idx % 2 !== 0 ? "bg-surface border-y border-edge" : ""}`}
           aria-labelledby={`service-${service.id}-title`}
         >
           <div className="max-w-8xl mx-auto">
@@ -188,10 +186,10 @@ export default function ServicesPage() {
                   <div className="section-number mb-2">{service.number}</div>
                   <h2
                     id={`service-${service.id}-title`}
-                    className="font-serif font-bold text-snow mb-8 leading-tight"
+                    className="font-display font-semibold text-snow mb-8 leading-tight"
                     style={{
                       fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)",
-                      letterSpacing: "-0.03em",
+                      letterSpacing: "-0.04em",
                     }}
                   >
                     {service.title}
@@ -220,7 +218,7 @@ export default function ServicesPage() {
                     <ul className="flex flex-col gap-2.5" role="list">
                       {service.useCases.map((uc) => (
                         <li key={uc} className="flex items-start gap-2.5">
-                          <span className="w-1 h-1 rounded-full bg-accent/50 flex-shrink-0 mt-[7px]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-br from-accent to-accent-2 flex-shrink-0 mt-[7px]" />
                           <span className="font-sans text-sm text-muted">
                             {uc}
                           </span>
@@ -238,16 +236,16 @@ export default function ServicesPage() {
                     {service.description.map((para, i) => (
                       <p
                         key={i}
-                        className="font-sans text-base text-snow/70 leading-[1.85]"
+                        className="font-sans text-base md:text-[1.05rem] text-muted leading-[1.8]"
                       >
                         {para}
                       </p>
                     ))}
                   </div>
-                  <div className="mt-12 pt-10 border-t border-edge">
+                  <div className="mt-10 pt-8 border-t border-edge">
                     <Link
                       href="/contact"
-                      className="btn-shimmer group inline-flex items-center gap-2.5 px-8 py-3.5 bg-accent text-white font-sans font-semibold text-sm rounded-xl hover:bg-accent-glow transition-colors duration-200"
+                      className="btn-primary btn-shimmer group"
                     >
                       Discuss This Service
                       <ArrowRight
@@ -261,11 +259,6 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          {idx < services.length - 1 && (
-            <div className="max-w-8xl mx-auto">
-              <div className="gradient-divider mt-20" />
-            </div>
-          )}
         </section>
       ))}
 
@@ -274,10 +267,10 @@ export default function ServicesPage() {
         <div className="max-w-2xl mx-auto">
           <ScrollReveal>
             <h2
-              className="font-serif font-bold text-snow mb-5"
+              className="font-display font-semibold text-snow mb-5"
               style={{
                 fontSize: "clamp(2rem, 5vw, 4rem)",
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.04em",
               }}
             >
               Not sure where to start?
@@ -288,7 +281,7 @@ export default function ServicesPage() {
             </p>
             <Link
               href="/contact"
-              className="btn-shimmer group inline-flex items-center gap-2.5 px-10 py-4 bg-accent text-white font-sans font-semibold text-base rounded-xl hover:bg-accent-glow transition-colors duration-200"
+              className="btn-primary btn-shimmer group !px-8 !py-4 !text-base"
             >
               Book a Discovery Call
               <ArrowRight

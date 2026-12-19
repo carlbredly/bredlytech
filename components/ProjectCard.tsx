@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef, MouseEvent } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -26,9 +25,11 @@ interface ProjectCardProps {
   category: string;
   index?: number;
   disabled?: boolean;
-  /** Cible du CTA « View Project » au survol (image). */
+  /** Cible du lien de la carte. */
   href?: string;
-  /** Largeurs en flex-wrap (page d’accueil) — ne pas utiliser dans une grille CSS. */
+  image?: string;
+  imageAlt?: string;
+  /** Carte dans un carrousel horizontal mobile (page d'accueil). */
   flexItemSizing?: boolean;
 }
 
@@ -40,153 +41,122 @@ export default function ProjectCard({
   index = 0,
   disabled = false,
   href,
+  image,
+  imageAlt,
   flexItemSizing = false,
 }: ProjectCardProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const resolvedHref = href ? resolveProjectHref(href) : "";
-  const ctaClass =
-    "pointer-events-auto relative z-[3] font-sans text-sm font-semibold text-white bg-accent px-5 py-2.5 rounded-lg translate-y-2 group-hover:translate-y-0 transition-transform duration-300 hover:bg-accent-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  const resolvedHref = href && !disabled ? resolveProjectHref(href) : "";
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    const card = cardRef.current;
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
-    const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
-    card.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) scale(1.012)`;
-  };
+  const content = (
+    <>
+      {/* Image area */}
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[1.1rem] bg-bg border border-edge/70">
+        {image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={image}
+            alt={imageAlt ?? title}
+            className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-expo group-hover:scale-[1.04]"
+            loading="lazy"
+          />
+        ) : (
+          <div className="absolute inset-0 dot-grid flex items-center justify-center">
+            <span className="font-display text-7xl font-bold text-accent/15">
+              {title.charAt(0)}
+            </span>
+          </div>
+        )}
 
-  const handleMouseLeave = () => {
-    const card = cardRef.current;
-    if (!card) return;
-    card.style.transform = "perspective(1000px) rotateY(0) rotateX(0) scale(1)";
-  };
+        {/* Voile + CTA au survol (desktop uniquement) */}
+        {resolvedHref && (
+          <div
+            className="absolute inset-0 hidden md:flex items-end justify-start p-4 bg-gradient-to-t from-black/70 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            aria-hidden="true"
+          >
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-sans text-xs font-semibold text-bg shadow-card translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              View project
+              <ArrowUpRight size={13} />
+            </span>
+          </div>
+        )}
+
+        {/* Category badge */}
+        <span className="absolute top-3 left-3 font-mono text-[10px] tracking-widest uppercase text-snow bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+          {category}
+        </span>
+      </div>
+
+      {/* Card body */}
+      <div className="flex flex-1 flex-col px-2 pt-5 pb-2">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h3 className="font-display text-xl font-semibold text-snow tracking-[-0.02em] leading-tight group-hover:text-accent-glow transition-colors duration-200">
+            {title}
+          </h3>
+          <span
+            className={`flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full border transition-all duration-300 ${
+              resolvedHref
+                ? "border-edge text-muted group-hover:border-white group-hover:bg-white group-hover:text-bg"
+                : "border-edge/60 text-dim/50"
+            }`}
+            aria-hidden="true"
+          >
+            <ArrowUpRight size={14} />
+          </span>
+        </div>
+
+        <p className="font-sans text-sm text-muted leading-relaxed line-clamp-2 mb-5">
+          {description}
+        </p>
+
+        <div className="mt-auto flex flex-wrap gap-1.5">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="font-sans text-[11px] font-medium text-muted bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-full"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+
+  const shellClass =
+    "card card-hover group flex h-full flex-col p-2.5 overflow-hidden";
 
   return (
     <motion.article
       className={
         flexItemSizing
-          ? "h-full w-[208px] shrink-0 snap-start md:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)] md:shrink"
+          ? "h-full w-[80vw] max-w-[320px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink"
           : "h-full"
       }
       role={flexItemSizing ? "listitem" : undefined}
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.7, delay: Math.min(index, 8) * 0.07, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className={
-          flexItemSizing
-            ? "group flex flex-col w-[208px] md:w-full h-[395px] md:h-full border border-edge bg-surface rounded-2xl overflow-hidden hover:border-accent/35 cursor-default"
-            : "group h-full border border-edge bg-surface rounded-2xl overflow-hidden hover:border-accent/35 cursor-default"
-        }
-        style={{
-          transition:
-            "transform 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease",
-        }}
-      >
-        {/* Image area */}
-        <div className="relative aspect-[16/9] overflow-hidden bg-bg">
-          {/* Grid texture */}
-          <div
-            className="absolute inset-0 max-md:opacity-[0.12] md:opacity-25"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(37,99,235,0.1) 1px, transparent 1px), linear-gradient(to right, rgba(37,99,235,0.1) 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-            }}
-            aria-hidden="true"
-          />
-          {/* Large initial */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="font-serif text-[5rem] font-bold text-accent/8">
-              {title.charAt(0)}
-            </span>
-          </div>
-          {/* Hover overlay with CTA — lien en z-[3] + pointer-events-auto pour clic fiable */}
-          <div className="absolute inset-0 z-[1] bg-accent/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none group-hover:pointer-events-auto max-md:opacity-100 max-md:pointer-events-auto max-md:bg-transparent">
-            {href ? (
-              isInternalAppPath(resolvedHref) ? (
-                <Link
-                  href={resolvedHref}
-                  className={ctaClass}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  View Project →
-                </Link>
-              ) : (
-                <a
-                  href={resolvedHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={ctaClass}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  View Project →
-                </a>
-              )
-            ) : (
-              <span className="font-sans text-sm font-semibold text-white bg-accent px-5 py-2.5 rounded-lg translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                View Project →
-              </span>
-            )}
-          </div>
-          {/* Category badge — corner (sous le CTA) */}
-          <div className="absolute top-4 right-4 z-[2] pointer-events-none">
-            <span className="font-mono text-[9px] tracking-widest uppercase text-accent/70 border border-accent/25 bg-bg/80 px-2 py-1 w-fit rounded-[24px]">
-              {category}
-            </span>
-          </div>
-        </div>
-
-        {/* Card body */}
-        <div
-          className={
-            flexItemSizing
-              ? "p-8 flex-1 min-h-0 flex flex-col overflow-hidden"
-              : "p-8"
-          }
-        >
-          {/* Title + arrow */}
-          <div className="flex items-start justify-between gap-4 mb-3">
-            <h3
-              className="font-serif text-xl font-bold text-snow group-hover:text-accent transition-colors duration-200 leading-tight tracking-tight"
-              style={{ letterSpacing: "-0.02em" }}
-            >
-              {title}
-            </h3>
-            <div
-              className={`flex-shrink-0 w-8 h-8 flex items-center justify-center border transition-all duration-200 ${
-                disabled
-                  ? "border-dim/40 text-dim/40"
-                  : "border-edge text-muted group-hover:border-accent group-hover:text-accent"
-              }`}
-            >
-              <ArrowUpRight size={13} />
-            </div>
-          </div>
-
-          <p className="font-sans text-sm text-muted leading-relaxed line-clamp-2 mb-5">
-            {description}
-          </p>
-
-          {/* Tech stack tags */}
-          <div className="flex flex-row flex-wrap gap-2">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="font-mono text-[9px] tracking-wider uppercase text-dim border border-edge px-2.5 py-1 w-fit"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
+      {resolvedHref ? (
+        isInternalAppPath(resolvedHref) ? (
+          <Link href={resolvedHref} className={shellClass} aria-label={`${title} — view project`}>
+            {content}
+          </Link>
+        ) : (
+          <a
+            href={resolvedHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={shellClass}
+            aria-label={`${title} — view project (opens in a new tab)`}
+          >
+            {content}
+          </a>
+        )
+      ) : (
+        <div className={shellClass}>{content}</div>
+      )}
     </motion.article>
   );
 }

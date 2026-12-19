@@ -7,10 +7,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "db:setup": "node scripts/db-setup.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.100.1",
+    "@neondatabase/serverless": "^1.2.2",
     "framer-motion": "^11.2.10",
     "lucide-react": "^0.379.0",
     "next": "14.2.3",

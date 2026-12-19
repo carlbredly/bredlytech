@@ -85,7 +85,7 @@ export default function ContactPage() {
         setStatus("idle");
         if (data.error === "server_config") {
           setSubmitError(
-            "Le service est mal configuré côté serveur. Contactez l’administrateur du site (variables Supabase sur l’hébergeur)."
+            "Le service est mal configuré côté serveur. Contactez l’administrateur du site (variable DATABASE_URL sur l’hébergeur)."
           );
         } else if (data.error === "save_failed") {
           setSubmitError(
@@ -110,20 +110,18 @@ export default function ContactPage() {
       <section className="pt-40 pb-16 px-6 lg:px-8" aria-labelledby="contact-title">
         <div className="max-w-8xl mx-auto">
           <ScrollReveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mb-5">
-              Get in Touch
-            </p>
+            <span className="eyebrow mb-6">Get in Touch</span>
             <h1
               id="contact-title"
-              className="font-serif font-bold text-snow leading-[1.04]"
+              className="font-display font-semibold text-snow leading-[1.02]"
               style={{
-                fontSize: "clamp(3rem, 8vw, 7rem)",
-                letterSpacing: "-0.03em",
+                fontSize: "clamp(2.75rem, 7vw, 5.5rem)",
+                letterSpacing: "-0.04em",
               }}
             >
               Let&apos;s build
               <br />
-              <span className="font-display italic text-accent">
+              <span className="text-gradient">
                 something.
               </span>
             </h1>
@@ -145,10 +143,10 @@ export default function ContactPage() {
               <div className="lg:sticky lg:top-28 space-y-10">
                 <div>
                   <h2
-                    className="font-serif font-bold text-snow mb-4 leading-tight"
+                    className="font-display font-semibold text-snow mb-4 leading-tight"
                     style={{
                       fontSize: "clamp(1.5rem, 3vw, 2.2rem)",
-                      letterSpacing: "-0.03em",
+                      letterSpacing: "-0.04em",
                     }}
                   >
                     Start the conversation.
@@ -162,8 +160,8 @@ export default function ContactPage() {
                 {/* Contact details */}
                 <div className="space-y-5">
                   <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-9 h-9 flex items-center justify-center border border-edge rounded-xl mt-0.5">
-                      <Mail size={13} className="text-accent" />
+                    <div className="icon-tile !w-10 !h-10">
+                      <Mail size={16} strokeWidth={1.75} />
                     </div>
                     <div>
                       <p className="font-mono text-[9px] uppercase tracking-widest text-dim mb-1">
@@ -178,8 +176,8 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-9 h-9 flex items-center justify-center border border-edge rounded-xl mt-0.5">
-                      <Clock size={13} className="text-accent" />
+                    <div className="icon-tile !w-10 !h-10">
+                      <Clock size={16} strokeWidth={1.75} />
                     </div>
                     <div>
                       <p className="font-mono text-[9px] uppercase tracking-widest text-dim mb-1">
@@ -229,16 +227,16 @@ export default function ContactPage() {
                     initial={{ opacity: 0, scale: 0.97 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex flex-col items-center justify-center py-24 px-8 border border-accent/25 bg-accent/5 rounded-2xl text-center"
+                    className="card flex flex-col items-center justify-center py-24 px-8 text-center"
                     role="alert"
                     aria-live="polite"
                   >
-                    <div className="w-16 h-16 flex items-center justify-center border border-accent/30 bg-accent/10 rounded-full mb-8">
-                      <CheckCircle size={28} className="text-accent" />
+                    <div className="w-16 h-16 flex items-center justify-center bg-gradient-to-br from-accent to-accent-2 shadow-glow rounded-2xl mb-8">
+                      <CheckCircle size={28} className="text-white" />
                     </div>
                     <h3
-                      className="font-serif font-bold text-snow mb-3"
-                      style={{ fontSize: "1.8rem", letterSpacing: "-0.03em" }}
+                      className="font-display font-semibold text-snow mb-3"
+                      style={{ fontSize: "1.8rem", letterSpacing: "-0.04em" }}
                     >
                       Message Received.
                     </h3>
@@ -252,7 +250,7 @@ export default function ContactPage() {
                         setStatus("idle");
                         setSubmitError(null);
                       }}
-                      className="font-mono text-[10px] uppercase tracking-widest text-muted border border-edge rounded-xl px-6 py-3 hover:text-snow hover:border-accent/40 transition-all duration-200"
+                      className="btn-ghost"
                     >
                       Send Another Message
                     </button>
@@ -266,18 +264,18 @@ export default function ContactPage() {
                     onSubmit={handleSubmit}
                     noValidate
                     aria-label="Contact form"
-                    className="space-y-10"
+                    className="card p-6 sm:p-8 md:p-10 space-y-7"
                   >
                     {submitError && (
                       <p
-                        className="font-sans text-sm text-red-400 border border-red-400/25 bg-red-400/5 rounded-xl px-4 py-3"
+                        className="font-sans text-sm text-red-300 border border-red-500/30 bg-red-500/10 rounded-xl px-4 py-3"
                         role="alert"
                       >
                         {submitError}
                       </p>
                     )}
                     {/* Row 1: Name + Email */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       {/* Name */}
                       <div>
                         <div className="input-field">
@@ -295,7 +293,7 @@ export default function ContactPage() {
                           />
                         </div>
                         {errors.name && (
-                          <p className="mt-2 font-mono text-[9px] text-red-400 tracking-wide" role="alert">
+                          <p className="mt-1.5 font-sans text-xs font-medium text-red-400" role="alert">
                             {errors.name}
                           </p>
                         )}
@@ -318,7 +316,7 @@ export default function ContactPage() {
                           />
                         </div>
                         {errors.email && (
-                          <p className="mt-2 font-mono text-[9px] text-red-400 tracking-wide" role="alert">
+                          <p className="mt-1.5 font-sans text-xs font-medium text-red-400" role="alert">
                             {errors.email}
                           </p>
                         )}
@@ -326,12 +324,12 @@ export default function ContactPage() {
                     </div>
 
                     {/* Row 2: Company + Project Type */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       {/* Company */}
                       <div className="input-field">
                         <label htmlFor="company">
                           Company{" "}
-                          <span className="normal-case font-sans text-[10px] text-dim tracking-normal">
+                          <span className="font-normal text-dim">
                             (optional)
                           </span>
                         </label>
@@ -393,21 +391,21 @@ export default function ContactPage() {
                         />
                       </div>
                       {errors.message && (
-                        <p className="mt-2 font-mono text-[9px] text-red-400 tracking-wide" role="alert">
+                        <p className="mt-1.5 font-sans text-xs font-medium text-red-400" role="alert">
                           {errors.message}
                         </p>
                       )}
                     </div>
 
                     {/* Submit row */}
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pt-4">
-                      <p className="font-mono text-[9px] uppercase tracking-widest text-dim">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 pt-2">
+                      <p className="font-sans text-xs text-dim">
                         No spam. No cold sales. Ever.
                       </p>
                       <button
                         type="submit"
                         disabled={status === "loading"}
-                        className="btn-shimmer group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-accent text-white font-sans font-semibold text-sm rounded-xl hover:bg-accent-glow disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200"
+                        className="btn-primary btn-shimmer group w-full sm:w-auto !px-8 !py-3.5 disabled:opacity-60 disabled:cursor-not-allowed"
                         aria-label={
                           status === "loading"
                             ? "Sending..."

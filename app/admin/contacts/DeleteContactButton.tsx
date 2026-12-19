@@ -6,9 +6,10 @@ import { Loader2, Trash2 } from "lucide-react";
 
 interface Props {
   id: string;
+  onDeleted?: () => void;
 }
 
-export default function DeleteContactButton({ id }: Props) {
+export default function DeleteContactButton({ id, onDeleted }: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
@@ -38,6 +39,7 @@ export default function DeleteContactButton({ id }: Props) {
         );
         return;
       }
+      onDeleted?.();
       router.refresh();
     } catch {
       alert("Erreur réseau.");
@@ -51,13 +53,13 @@ export default function DeleteContactButton({ id }: Props) {
       type="button"
       onClick={() => void handleDelete()}
       disabled={loading}
-      className="inline-flex items-center gap-1.5 font-sans text-xs text-red-400/90 hover:text-red-300 border border-red-500/25 hover:border-red-400/40 rounded-lg px-2.5 py-1.5 transition-colors disabled:opacity-50"
+      className="inline-flex items-center gap-2 rounded-lg border border-red-500/25 px-4 py-2 font-sans text-sm text-red-400 transition-colors hover:border-red-400/50 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
       aria-label="Supprimer ce message"
     >
       {loading ? (
-        <Loader2 size={13} className="animate-spin shrink-0" />
+        <Loader2 size={15} className="animate-spin shrink-0" />
       ) : (
-        <Trash2 size={13} className="shrink-0" />
+        <Trash2 size={15} className="shrink-0" />
       )}
       Supprimer
     </button>

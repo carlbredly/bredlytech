@@ -19,3 +19,6 @@ Thumbs.db
 
 # Vercel
 .vercel
+.env*
+!.env.example
+tsconfig.tsbuildinfo

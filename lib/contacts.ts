@@ -1,5 +1,5 @@
 import "server-only";
-import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase/admin";
+import { getSql, isDbConfigured } from "@/lib/db";
 
 export interface ContactSubmissionRow {
   id: string;
@@ -18,42 +18,43 @@ export async function insertContactSubmission(input: {
   projectType: string;
   message: string;
 }): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (!isSupabaseConfigured()) {
+  if (!isDbConfigured()) {
     console.error(
-      "[contact] Supabase non configuré : définir NEXT_PUBLIC_SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY (ex. Vercel → Settings → Environment Variables)."
+      "[contact] Base non configurée : définir DATABASE_URL (Neon) dans .env.local et sur Vercel."
     );
     return { ok: false, error: "server_config" };
   }
-  const supabase = getSupabaseAdmin();
-  const { error } = await supabase.from("contact_submissions").insert({
-    name: input.name,
-    email: input.email,
-    company: input.company,
-    project_type: input.projectType,
-    message: input.message,
-  });
-  if (error) {
-    console.error("[contact] insert error", error.message);
+  try {
+    await getSql()`
+      insert into contact_submissions (name, email, company, project_type, message)
+      values (${input.name}, ${input.email}, ${input.company}, ${input.projectType}, ${input.message})
+    `;
+    return { ok: true };
+  } catch (err) {
+    console.error("[contact] insert error", err instanceof Error ? err.message : err);
     return { ok: false, error: "save_failed" };
   }
-  return { ok: true };
 }
 
 export async function listContactSubmissions(): Promise<ContactSubmissionRow[]> {
-  if (!isSupabaseConfigured()) {
-    throw new Error("supabase_not_configured");
+  if (!isDbConfigured()) {
+    throw new Error("db_not_configured");
   }
-  const supabase = getSupabaseAdmin();
-  const { data, error } = await supabase
-    .from("contact_submissions")
-    .select("id, created_at, name, email, company, project_type, message")
-    .order("created_at", { ascending: false })
-    .limit(500);
-  if (error) {
-    console.error("[contact] list error", error.message);
+  try {
+    const rows = await getSql()`
+      select id, created_at, name, email, company, project_type, message
+      from contact_submissions
+      order by created_at desc
+      limit 500
+    `;
+    return rows.map((r) => ({
+      ...(r as ContactSubmissionRow),
+      created_at: new Date(r.created_at as string).toISOString(),
+    }));
+  } catch (err) {
+    console.error("[contact] list error", err instanceof Error ? err.message : err);
     throw new Error("Impossible de charger les messages.");
   }
-  return (data ?? []) as ContactSubmissionRow[];
 }
 
 const UUID_RE =
@@ -68,17 +69,14 @@ export async function deleteContactSubmission(
   if (!UUID_RE.test(trimmed)) {
     return { ok: false, error: "invalid_id" };
   }
-  if (!isSupabaseConfigured()) {
+  if (!isDbConfigured()) {
     return { ok: false, error: "server_config" };
   }
-  const supabase = getSupabaseAdmin();
-  const { error } = await supabase
-    .from("contact_submissions")
-    .delete()
-    .eq("id", trimmed);
-  if (error) {
-    console.error("[contact] delete error", error.message);
+  try {
+    await getSql()`delete from contact_submissions where id = ${trimmed}`;
+    return { ok: true };
+  } catch (err) {
+    console.error("[contact] delete error", err instanceof Error ? err.message : err);
     return { ok: false, error: "delete_failed" };
   }
-  return { ok: true };
 }

@@ -5,45 +5,30 @@ import {
   SITE_DESCRIPTION,
   OG_SHARE_IMAGE_PATH,
 } from "@/lib/site-config";
-import {
-  Instrument_Serif,
-  Playfair_Display,
-  DM_Sans,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
 import ScrollProgress from "@/components/ScrollProgress";
+import PublicChrome from "@/components/PublicChrome";
 import { CookieConsentProvider } from "@/components/CookieConsent";
 
-const instrumentSerif = Instrument_Serif({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-dm-sans",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500"],
   variable: "--font-jetbrains",
   display: "swap",
 });
@@ -98,7 +83,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050508",
+  themeColor: "#05060B",
   width: "device-width",
   initialScale: 1,
 };
@@ -111,20 +96,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${playfair.variable} ${dmSans.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${interTight.variable} ${jetbrains.variable}`}
     >
       <body className="bg-bg text-snow font-sans antialiased">
         <JsonLd />
-        {/* Noise grain overlay */}
-        <div className="grain" aria-hidden="true" />
-        {/* Custom cursor (desktop only) */}
-        <CustomCursor />
         {/* Reading progress bar */}
-        <ScrollProgress />
+        <PublicChrome>
+          <ScrollProgress />
+        </PublicChrome>
         <CookieConsentProvider>
-          <Navbar />
+          <PublicChrome>
+            <Navbar />
+          </PublicChrome>
           <main>{children}</main>
-          <Footer />
+          <PublicChrome>
+            <Footer />
+          </PublicChrome>
         </CookieConsentProvider>
       </body>
     </html>

@@ -5,14 +5,13 @@ import {
   Layers,
   Rocket,
   ArrowRight,
-  Star,
 } from "lucide-react";
 import Hero from "@/components/Hero";
 import ServiceBento from "@/components/ServiceBento";
 import ProjectCard from "@/components/ProjectCard";
-import Marquee from "@/components/Marquee";
 import ScrollReveal from "@/components/ScrollReveal";
 import { SITE_URL } from "@/lib/site-config";
+import { getFeaturedProjects } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
   title: "Bredly Technologies LLC — Software & AI Agency",
@@ -45,41 +44,10 @@ const whyUs = [
   },
 ];
 
-const projects = [
-  {
-    title: "AIverse",
-    description:
-      "Reference directory of AI tools: instant search, advanced filters, interactive global map, and community upvotes — so every developer, marketer, and entrepreneur can find the right tool in under 30 seconds..",
-    tags: ["React", "TypeScript", "Vite", "Supabase"],
-    category: "SaaS",
-    href: "https://aiverse-tawny.vercel.app",
-    image: "/images/aiverse.png",
-    imageAlt: "Aiverse",
-  
-  },
-  {
-    title: "MB Retouch Academy",
-    description:
-      "Online Training Platform — a modern web application enabling the management, delivery, and tracking of digital courses for students and administrators.",
-    tags: ["React", "Typescript", "TailwindCSS", "Supabase"],
-    category: "Web",
-    href: "https://retouchacademy.vercel.app/",
-    image: "/images/retouchacademy.png",
-    imageAlt: "MB Retouch Academy",
-  },
-  {
-    title: "Nvoice",
-    description:
-      "modern, user-friendly web application that allows users to create, customize, and download professional invoices in PDF format..",
-    tags: ["HTML5", "CSS3", "Vanilla", "jsPDF"],
-    category: "Web",
-    href: "https://nvoice-gamma.vercel.app",
-    image: "/images/nvoice.png",
-    imageAlt: "Nvoice",
-  },
-];
+export const revalidate = 300;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const projects = await getFeaturedProjects();
   return (
     <>
       {/* ── Hero ──────────────────────────────────────────── */}
@@ -87,33 +55,22 @@ export default function HomePage() {
 
       {/* ── Services Bento ────────────────────────────────── */}
       <section
-        className="py-[100px] md:py-[160px] px-6 lg:px-8"
+        className="py-24 md:py-32 px-6 lg:px-8"
         aria-labelledby="services-heading"
       >
         <div className="max-w-8xl mx-auto">
-          <ScrollReveal className="mb-16">
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mb-4">
-              What We Do
-            </p>
-            <h2
-              id="services-heading"
-              className="font-serif font-bold text-snow leading-tight max-w-xl"
-              style={{
-                fontSize: "clamp(2rem, 4.5vw, 3.5rem)",
-                letterSpacing: "-0.03em",
-              }}
-            >
-              Five disciplines, one obsession.
-            </h2>
-          </ScrollReveal>
-
-          <ServiceBento />
-
-          <ScrollReveal delay={0.3} className="mt-10 flex justify-end">
-            <Link
-              href="/services"
-              className="group inline-flex items-center gap-2 font-sans text-sm text-muted hover:text-snow transition-colors duration-200"
-            >
+          <ScrollReveal className="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+              <span className="eyebrow mb-5">What We Do</span>
+              <h2
+                id="services-heading"
+                className="font-display font-semibold text-snow leading-[1.05] tracking-[-0.04em] max-w-xl"
+                style={{ fontSize: "clamp(2rem, 4.5vw, 3.25rem)" }}
+              >
+                Five disciplines, <span className="text-gradient">one obsession.</span>
+              </h2>
+            </div>
+            <Link href="/services" className="btn-ghost group self-start md:self-auto">
               All services
               <ArrowRight
                 size={14}
@@ -121,91 +78,66 @@ export default function HomePage() {
               />
             </Link>
           </ScrollReveal>
+
+          <ServiceBento />
         </div>
       </section>
 
-      <div className="gradient-divider mx-6 lg:mx-8" />
-
       {/* ── Why Choose Us ─────────────────────────────────── */}
       <section
-        className="py-[100px] md:py-[160px] px-6 lg:px-8"
+        className="relative isolate overflow-hidden py-24 md:py-32 px-6 lg:px-8 border-y border-white/[0.06] bg-[radial-gradient(60%_50%_at_50%_0%,rgba(59,130,246,0.12),transparent)]"
         aria-labelledby="why-heading"
       >
         <div className="max-w-8xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-            <ScrollReveal
-              direction="left"
-              className="lg:col-span-4 lg:sticky lg:top-32"
+          <ScrollReveal className="mb-12 md:mb-16 text-center flex flex-col items-center">
+            <span className="eyebrow mb-5">Our Approach</span>
+            <h2
+              id="why-heading"
+              className="font-display font-semibold text-snow leading-[1.05] tracking-[-0.04em] max-w-2xl"
+              style={{ fontSize: "clamp(2rem, 4.5vw, 3.25rem)" }}
             >
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mb-4">
-                Our Approach
-              </p>
-              <h2
-                id="why-heading"
-                className="font-serif font-bold text-snow leading-tight"
-                style={{
-                  fontSize: "clamp(2rem, 4vw, 3rem)",
-                  letterSpacing: "-0.03em",
-                }}
-              >
-                Why teams choose Bredly.
-              </h2>
-            </ScrollReveal>
+              Why teams choose <span className="text-gradient">Bredly.</span>
+            </h2>
+          </ScrollReveal>
 
-            <div className="lg:col-span-8 space-y-0 divide-y divide-edge">
-              {whyUs.map(({ icon: Icon, title, body }, i) => (
-                <ScrollReveal key={title} delay={i * 0.1} className="group py-10 first:pt-0">
-                  <div className="flex items-start gap-6">
-                    <div className="flex-shrink-0 mt-1 w-10 h-10 flex items-center justify-center border border-edge rounded-xl bg-white/[0.03] group-hover:border-accent/35 group-hover:bg-accent/8 transition-all duration-300">
-                      <Icon size={16} className="text-accent" />
-                    </div>
-                    <div>
-                      <h3
-                        className="font-serif text-xl font-bold text-snow mb-3 tracking-tight"
-                        style={{ letterSpacing: "-0.02em" }}
-                      >
-                        {title}
-                      </h3>
-                      <p className="font-sans text-sm text-muted leading-[1.8]">
-                        {body}
-                      </p>
-                    </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {whyUs.map(({ icon: Icon, title, body }, i) => (
+              <ScrollReveal key={title} delay={i * 0.08}>
+                <div className="card card-hover h-full p-8">
+                  <div className="icon-tile mb-6">
+                    <Icon size={18} strokeWidth={1.75} />
                   </div>
-                </ScrollReveal>
-              ))}
-            </div>
+                  <h3 className="font-display text-xl font-semibold text-snow mb-2.5 tracking-[-0.02em]">
+                    {title}
+                  </h3>
+                  <p className="font-sans text-sm text-muted leading-relaxed">
+                    {body}
+                  </p>
+                </div>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <div className="gradient-divider mx-6 lg:mx-8" />
-
       {/* ── Featured Projects ──────────────────────────────── */}
       <section
-        className="py-[100px] md:py-[160px] px-6 lg:px-8"
+        className="py-24 md:py-32 px-6 lg:px-8"
         aria-labelledby="projects-heading"
       >
         <div className="max-w-8xl mx-auto">
-          <ScrollReveal className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <ScrollReveal className="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mb-4">
-                Selected Work
-              </p>
+              <span className="eyebrow mb-5">Selected Work</span>
               <h2
                 id="projects-heading"
-                className="font-serif font-bold text-snow leading-tight"
-                style={{
-                  fontSize: "clamp(2rem, 4.5vw, 3.5rem)",
-                  letterSpacing: "-0.03em",
-                }}
+                className="font-display font-semibold text-snow leading-[1.05] tracking-[-0.04em]"
+                style={{ fontSize: "clamp(2rem, 4.5vw, 3.25rem)" }}
               >
-                Projects we&apos;re proud of.
+                Projects we&apos;re <span className="text-gradient">proud of.</span>
               </h2>
             </div>
-            <Link
-              href="/portfolio"
-              className="group inline-flex items-center gap-2 font-sans text-sm text-muted hover:text-snow transition-colors duration-200 flex-shrink-0"
-            >
+            <Link href="/portfolio" className="btn-ghost group self-start md:self-auto">
               Full portfolio
               <ArrowRight
                 size={14}
@@ -214,91 +146,54 @@ export default function HomePage() {
             </Link>
           </ScrollReveal>
 
-          <div className="relative -mx-6 md:mx-auto md:w-[839px] md:max-w-full">
-            {/* Fades latéraux mobile : gradient long et sans stop « via » pour éviter les bandes dures */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-0 z-[2] w-12 md:hidden bg-[linear-gradient(90deg,var(--color-bg),transparent)]"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-y-0 right-0 z-[2] w-12 md:hidden bg-[linear-gradient(270deg,var(--color-bg),transparent)]"
-            />
-            <div
-              className="flex flex-nowrap gap-4 overflow-x-auto md:overflow-x-visible overscroll-x-contain snap-x snap-mandatory md:snap-none min-h-[155px] w-full max-w-full px-6 pb-2 md:px-0 md:pb-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-              role="list"
-              aria-label="Projets mis en avant"
-            >
-              {projects.map((project, i) => (
-                <ProjectCard
-                  key={project.title}
-                  {...project}
-                  index={i}
-                  flexItemSizing
-                />
-              ))}
-            </div>
+          {/* Mobile : carrousel horizontal ; tablette/desktop : grille */}
+          <div
+            className="-mx-6 px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:overflow-visible"
+            role="list"
+            aria-label="Featured projects"
+          >
+            {projects.map((project, i) => (
+              <ProjectCard
+                key={project.title}
+                {...project}
+                index={i}
+                flexItemSizing
+              />
+            ))}
           </div>
         </div>
       </section>
 
-      <div className="gradient-divider" />
-
-      {/* ── Testimonials Marquee ───────────────────────────── */}
-      {/*<section
-        className="py-[100px] md:py-[160px]"
-        aria-labelledby="testimonials-heading"
-      >
-        <div className="max-w-8xl mx-auto px-6 lg:px-8 mb-16">
-          <ScrollReveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mb-4">
-              Client Stories
-            </p>
-            <h2
-              id="testimonials-heading"
-              className="font-serif font-bold text-snow leading-tight"
-              style={{
-                fontSize: "clamp(2rem, 4.5vw, 3.5rem)",
-                letterSpacing: "-0.03em",
-              }}
-            >
-              Trusted by builders.
-            </h2>
-          </ScrollReveal>
-        </div>
-        {/* Marquee extends full width */}
-        {/*<Marquee />
-       </section>*/}
-      
-
-      <div className="gradient-divider" />
-
       {/* ── Final CTA ──────────────────────────────────────── */}
-      <section
-        className="py-[100px] md:py-[160px] px-6 lg:px-8 text-center"
-        aria-labelledby="cta-heading"
-      >
-        <div className="max-w-3xl mx-auto">
-          <ScrollReveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mb-6">
+      <section className="px-4 md:px-6 lg:px-8 pb-24 md:pb-32" aria-labelledby="cta-heading">
+        <ScrollReveal>
+          <div className="relative isolate max-w-8xl mx-auto overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(135deg,#0B1530_0%,#1E3A8A_50%,#4C1D95_85%,#7A2E3A_115%)] px-6 py-20 md:py-28 text-center shadow-[0_30px_80px_-30px_rgba(37,99,235,0.55)]">
+            {/* Décor */}
+            <div
+              className="absolute inset-0 -z-10 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.18)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_60%_70%_at_50%_0%,black,transparent)]"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute -top-40 left-1/2 -z-10 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(96,165,250,0.45),transparent)]"
+              aria-hidden="true"
+            />
+
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-blue-200/80 mb-5">
               Next Step
             </p>
             <h2
               id="cta-heading"
-              className="font-serif font-bold text-snow leading-[1.05] mb-6"
-              style={{
-                fontSize: "clamp(2.5rem, 6vw, 5rem)",
-                letterSpacing: "-0.03em",
-              }}
+              className="font-display font-semibold text-white leading-[1.05] tracking-[-0.04em] mb-5 max-w-3xl mx-auto"
+              style={{ fontSize: "clamp(2.25rem, 5.5vw, 4.25rem)" }}
             >
               Ready to build something great?
             </h2>
-            <p className="font-sans text-lg text-muted mb-12 leading-relaxed">
+            <p className="font-sans text-lg text-blue-100/75 mb-10">
               Let&apos;s turn your idea into a product.
             </p>
             <Link
               href="/contact"
-              className="btn-shimmer group inline-flex items-center gap-3 px-10 py-4 bg-accent text-white font-sans font-semibold text-base rounded-xl hover:bg-accent-glow transition-colors duration-200"
+              className="btn-shimmer group inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-white text-bg font-sans font-semibold text-base shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] hover:bg-blue-50 transition-colors duration-200"
             >
               Start Your Project
               <ArrowRight
@@ -306,8 +201,8 @@ export default function HomePage() {
                 className="group-hover:translate-x-1 transition-transform duration-200"
               />
             </Link>
-          </ScrollReveal>
-        </div>
+          </div>
+        </ScrollReveal>
       </section>
     </>
   );

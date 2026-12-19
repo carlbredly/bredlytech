@@ -48,14 +48,14 @@ const testimonials: Testimonial[] = [
 
 function TestimonialCard({ quote, name, role, company }: Testimonial) {
   return (
-    <article className="testimonial-card flex-shrink-0 w-[380px] bg-surface rounded-2xl p-8 mr-6">
+    <article className="testimonial-card card flex-shrink-0 w-[380px] !rounded-2xl p-8 mr-6">
       <blockquote>
         <p className="font-sans text-sm text-snow/70 leading-[1.8] mb-6">
           &ldquo;{quote}&rdquo;
         </p>
         <footer>
           <cite className="not-italic">
-            <span className="block font-serif text-base font-semibold text-snow tracking-tight">
+            <span className="block font-display text-base font-semibold text-snow tracking-tight">
               {name}
             </span>
             <span className="font-mono text-[10px] text-muted tracking-wider">

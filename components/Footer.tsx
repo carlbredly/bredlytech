@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Github, Instagram, Twitter } from "lucide-react";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
 
@@ -26,33 +27,26 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="relative bg-bg" aria-label="Site footer">
-      {/* Top gradient divider */}
-      <div className="gradient-divider" />
+    <footer className="relative isolate overflow-hidden border-t border-white/[0.06] bg-bg" aria-label="Site footer">
+      {/* Lueur */}
+      <div
+        className="pointer-events-none absolute -bottom-40 left-1/2 -z-10 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(139,92,246,0.25),rgba(59,130,246,0.1),transparent)]"
+        aria-hidden="true"
+      />
 
       <div className="max-w-8xl mx-auto px-6 lg:px-8 pt-20 pb-10">
-        {/* Large display text */}
-        <div className="overflow-hidden mb-16">
-          <p
-            className="font-serif font-bold text-snow/[0.06] leading-none tracking-tight select-none"
-            style={{ fontSize: "clamp(3.5rem, 10vw, 7rem)" }}
-            aria-hidden="true"
-          >
-            Bredly Technologies
-          </p>
-        </div>
-
         {/* Grid */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           {/* Brand column */}
           <div className="md:col-span-1">
-            <Link href="/" className="group inline-flex flex-col leading-none mb-5">
-              <span className="font-serif text-xl font-bold text-snow group-hover:text-accent transition-colors duration-200">
-                Bredly
-              </span>
-              <span className="font-mono text-[8px] text-muted tracking-[0.22em] uppercase">
-                Technologies
-              </span>
+            <Link href="/" className="group inline-flex mb-5" aria-label="Bretech — Home">
+              <Image
+                src="/logo-bretech.png"
+                alt="Bretech"
+                width={325}
+                height={53}
+                className="h-6 w-auto brightness-0 invert group-hover:opacity-70 transition-opacity duration-200"
+              />
             </Link>
             <p className="font-sans text-sm text-muted leading-relaxed max-w-[200px]">
               Building the future, one line at a time.
@@ -66,9 +60,9 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-8 h-8 flex items-center justify-center border border-edge rounded-xl text-muted hover:text-snow hover:border-accent/40 transition-all duration-200"
+                  className="w-9 h-9 flex items-center justify-center glass rounded-full text-muted hover:text-bg hover:bg-white hover:border-white transition-all duration-200"
                 >
-                  <Icon size={13} />
+                  <Icon size={14} />
                 </a>
               ))}
             </div>
@@ -132,7 +126,7 @@ export default function Footer() {
               <li className="pt-2">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-accent hover:text-snow transition-colors duration-200 group"
+                  className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-accent-glow hover:text-snow transition-colors duration-200 group"
                 >
                   Start a project
                   <span className="group-hover:translate-x-1 transition-transform duration-200">
@@ -144,13 +138,23 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Très grand texte de marque */}
+        <div className="overflow-hidden -mx-2 mb-10" aria-hidden="true">
+          <p
+            className="text-giant text-center !bg-[linear-gradient(180deg,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.02)_100%)]"
+            style={{ fontSize: "clamp(4rem, 21vw, 19rem)" }}
+          >
+            BRETECH
+          </p>
+        </div>
+
         {/* Bottom divider */}
-        <div className="gradient-divider mb-8" />
+        <div className="h-px bg-edge mb-8" />
 
         {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="font-mono text-[11px] text-dim">
-            © 2025 Bredly Technologies LLC. All rights reserved.
+            © {new Date().getFullYear()} Bredly Technologies LLC. All rights reserved.
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
             <CookieSettingsButton />

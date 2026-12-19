@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, MouseEvent } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Globe,
@@ -8,6 +9,7 @@ import {
   LayoutDashboard,
   BrainCircuit,
   Paintbrush,
+  ArrowUpRight,
   LucideIcon,
 } from "lucide-react";
 
@@ -24,6 +26,7 @@ interface BentoTileProps {
   title: string;
   description: string;
   tag: string;
+  href: string;
   featured?: boolean;
   index?: number;
 }
@@ -33,112 +36,88 @@ function BentoTile({
   title,
   description,
   tag,
+  href,
   featured = false,
   index = 0,
 }: BentoTileProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const Icon = iconMap[iconName] ?? Globe;
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    const card = cardRef.current;
+  const handleMouseMove = (e: MouseEvent<HTMLAnchorElement>) => {
     const glow = glowRef.current;
-    if (!card || !glow) return;
-
-    const rect = card.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    glow.style.setProperty("--mouse-x", `${x}%`);
-    glow.style.setProperty("--mouse-y", `${y}%`);
-
-    // Subtle 3D tilt
-    const tiltX = (e.clientX - rect.left - rect.width / 2) / rect.width;
-    const tiltY = (e.clientY - rect.top - rect.height / 2) / rect.height;
-    card.style.transform = `perspective(900px) rotateY(${tiltX * 5}deg) rotateX(${-tiltY * 5}deg) scale(1.015)`;
-  };
-
-  const handleMouseLeave = () => {
-    const card = cardRef.current;
-    if (!card) return;
-    card.style.transform =
-      "perspective(900px) rotateY(0deg) rotateX(0deg) scale(1)";
+    if (!glow) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    glow.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    glow.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
   };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay: index * 0.09, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
       className={featured ? "md:col-span-2" : ""}
     >
-      <div
-        ref={cardRef}
+      <Link
+        href={href}
         onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="bento-card relative h-full min-h-[220px] border border-edge bg-surface rounded-2xl p-10 overflow-hidden group hover:border-accent/40 cursor-default"
-        style={{ transition: "transform 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease" }}
+        className={`bento-card card card-hover group h-full min-h-[240px] p-7 md:p-8 overflow-hidden flex flex-col ${
+          featured
+            ? "!bg-[linear-gradient(135deg,rgba(59,130,246,0.18),rgba(139,92,246,0.14)_50%,rgba(255,122,69,0.08))]"
+            : ""
+        }`}
       >
         {/* Radial mouse-follow glow */}
-        <div
-          ref={glowRef}
-          className="bento-glow"
-          aria-hidden="true"
-        />
+        <div ref={glowRef} className="bento-glow" aria-hidden="true" />
 
-        {/* Featured animated background lines */}
+        {/* Featured dot grid */}
         {featured && (
           <div
-            className="absolute inset-0 opacity-[0.04] pointer-events-none"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(37,99,235,1) 1px, transparent 1px), linear-gradient(to right, rgba(37,99,235,1) 1px, transparent 1px)",
-              backgroundSize: "40px 40px",
-            }}
+            className="dot-grid absolute inset-0 pointer-events-none opacity-60 [mask-image:radial-gradient(ellipse_60%_80%_at_100%_0%,black,transparent)]"
             aria-hidden="true"
           />
         )}
 
-        {/* Icon */}
-        <div
-          className={`mb-6 w-12 h-12 flex items-center justify-center border rounded-sm transition-all duration-300 ${
-            featured
-              ? "border-accent/40 bg-accent/10"
-              : "border-edge bg-white/[0.03] group-hover:border-accent/30 group-hover:bg-accent/5"
-          }`}
-        >
-          <Icon
-            size={20}
-            className={featured ? "text-accent" : "text-muted group-hover:text-accent transition-colors duration-300"}
-          />
-        </div>
-
-        {/* Content */}
-        <h3
-          className={`font-serif font-bold tracking-tight mb-3 ${
-            featured ? "text-2xl md:text-3xl" : "text-xl"
-          }`}
-          style={{ letterSpacing: "-0.03em" }}
-        >
-          {title}
-        </h3>
-
-        <p className="font-sans text-sm text-muted leading-relaxed mb-8 max-w-sm">
-          {description}
-        </p>
-
-        {/* Tag — bottom */}
-        <div className="absolute bottom-6 left-10">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-dim border border-dim/40 px-2.5 py-1 rounded-full">
+        <div className="relative flex items-start justify-between gap-4 mb-6">
+          <div className="icon-tile">
+            <Icon size={20} strokeWidth={1.75} />
+          </div>
+          <span
+            className={`font-mono text-[10px] tracking-widest uppercase px-2.5 py-1 rounded-full border ${
+              featured
+                ? "text-bg border-transparent bg-[#D9F99D] font-semibold"
+                : "text-dim border-edge"
+            }`}
+          >
             {tag}
           </span>
         </div>
 
-        {/* Arrow — bottom-right */}
-        <div className="absolute bottom-5 right-8 text-dim group-hover:text-accent transition-colors duration-300 text-sm font-mono">
-          →
+        <h3
+          className={`relative font-display font-semibold text-snow tracking-[-0.03em] mb-2.5 ${
+            featured ? "text-2xl md:text-3xl" : "text-xl"
+          }`}
+        >
+          {title}
+        </h3>
+
+        <p
+          className={`relative font-sans text-muted leading-relaxed ${
+            featured ? "text-base max-w-md" : "text-sm"
+          }`}
+        >
+          {description}
+        </p>
+
+        <div className="relative mt-auto pt-6 flex items-center gap-1.5 font-sans text-sm font-medium text-dim group-hover:text-snow transition-colors duration-300">
+          Learn more
+          <ArrowUpRight
+            size={15}
+            className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"
+          />
         </div>
-      </div>
+      </Link>
     </motion.div>
   );
 }
@@ -148,6 +127,7 @@ const tiles: BentoTileProps[] = [
   {
     iconName: "BrainCircuit",
     title: "AI Solutions",
+    href: "/services#ai",
     description:
       "Custom LLM integrations, RAG pipelines, and intelligent automation that give your product an unfair advantage.",
     tag: "Featured",
@@ -156,6 +136,7 @@ const tiles: BentoTileProps[] = [
   {
     iconName: "Globe",
     title: "Web Development",
+    href: "/services#web",
     description:
       "High-performance web apps built for scale, speed, and conversion.",
     tag: "Core",
@@ -163,6 +144,7 @@ const tiles: BentoTileProps[] = [
   {
     iconName: "Smartphone",
     title: "Mobile Apps",
+    href: "/services#mobile",
     description:
       "Cross-platform experiences that feel native on iOS and Android.",
     tag: "Core",
@@ -170,6 +152,7 @@ const tiles: BentoTileProps[] = [
   {
     iconName: "LayoutDashboard",
     title: "SaaS Development",
+    href: "/services#saas",
     description:
       "End-to-end SaaS with multi-tenancy, billing, and infrastructure built to grow.",
     tag: "Core",
@@ -177,6 +160,7 @@ const tiles: BentoTileProps[] = [
   {
     iconName: "Paintbrush",
     title: "UI/UX Design",
+    href: "/services#design",
     description:
       "Editorial design systems that communicate trust and sophistication.",
     tag: "Core",

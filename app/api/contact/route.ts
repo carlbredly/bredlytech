@@ -71,7 +71,7 @@ export async function POST(request: Request) {
 
   if (emailResult.outcome === "failed") {
     console.error(
-      "[api/contact] Supabase OK mais Resend a refusé / échoué:",
+      "[api/contact] message enregistré mais Resend a refusé / échoué:",
       emailResult.message
     );
   }

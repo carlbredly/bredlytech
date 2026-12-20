@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from "next";
 import JsonLd from "@/components/JsonLd";
 import {
   SITE_URL,
+  SITE_NAME,
   SITE_DESCRIPTION,
-  OG_SHARE_IMAGE_PATH,
+  TWITTER_HANDLE,
 } from "@/lib/site-config";
 import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -53,30 +54,24 @@ export const metadata: Metadata = {
   creator: "Bredly Technologies LLC",
   publisher: "Bredly Technologies LLC",
   formatDetection: { email: false, address: false, telephone: false },
+  alternates: { canonical: SITE_URL },
+  // Images d'aperçu : app/opengraph-image.tsx (et un fichier par route).
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: "Bredly Technologies LLC",
+    siteName: SITE_NAME,
     title: "Bredly Technologies LLC — Software & AI Agency",
     description:
       "Custom web apps, SaaS platforms, and AI-powered experiences that scale.",
-    images: [
-      {
-        url: OG_SHARE_IMAGE_PATH,
-        width: 1200,
-        height: 630,
-        alt: "Bredly Technologies LLC",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
+    site: TWITTER_HANDLE,
+    creator: TWITTER_HANDLE,
     title: "Bredly Technologies LLC — Software & AI Agency",
     description:
       "Custom web apps, SaaS platforms, and AI-powered experiences that scale.",
-    creator: "@carlbredlyai",
-    images: [OG_SHARE_IMAGE_PATH],
   },
   robots: { index: true, follow: true },
   category: "technology",

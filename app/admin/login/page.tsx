@@ -35,7 +35,7 @@ export default function AdminLoginPage() {
         />
 
         <Link href="/" className="relative">
-          <Image src="/logo-bretech.png" alt="Bredly Technologies" width={196} height={32} className="h-8 w-auto" priority />
+          <Image src="/logo-bretech.png" alt="Bredly Technologies" width={196} height={32} className="h-8 w-auto brightness-0 invert" priority />
         </Link>
 
         <div className="relative max-w-md">

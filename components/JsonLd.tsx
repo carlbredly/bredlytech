@@ -8,7 +8,7 @@ export default function JsonLd() {
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_DESCRIPTION,
-    logo: `${SITE_URL}/favicon.ico`,
+    logo: `${SITE_URL}/logo-bretech.png`,
     sameAs: [
       "https://github.com/carlbredly",
       "https://www.instagram.com/carlbredly.raw/",

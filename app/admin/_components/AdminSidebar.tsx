@@ -31,7 +31,7 @@ function NavContent({ pathname }: { pathname: string }) {
             alt="Bredly Technologies"
             width={163}
             height={27}
-            className="h-6 w-auto"
+            className="h-6 w-auto brightness-0 invert"
             priority
           />
         </Link>

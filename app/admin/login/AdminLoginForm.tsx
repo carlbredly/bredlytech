@@ -44,7 +44,7 @@ export default function AdminLoginForm() {
         alt="Bredly Technologies"
         width={163}
         height={27}
-        className="mb-10 h-7 w-auto lg:hidden"
+        className="mb-10 h-7 w-auto brightness-0 invert lg:hidden"
         priority
       />
 

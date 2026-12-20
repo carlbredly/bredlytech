@@ -2,25 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Lightbulb, ShieldCheck, Zap, Award, ArrowRight } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
-import { SITE_URL } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
     "Learn about Bredly Technologies LLC — our story, mission, founder Carl Bredly, and the values that drive every project.",
-  alternates: { canonical: `${SITE_URL}/about` },
-  openGraph: {
-    title: "About — Bredly Technologies LLC",
-    description:
-      "Our story, mission, and the values behind every web, SaaS, and AI project.",
-    url: `${SITE_URL}/about`,
-  },
-  twitter: {
-    title: "About — Bredly Technologies LLC",
-    description:
-      "Our story, mission, and the values behind every web, SaaS, and AI project.",
-  },
-};
+  path: "/about",
+  shareDescription:
+    "Our story, mission, and the values behind every web, SaaS, and AI project.",
+});
 
 const values = [
   {

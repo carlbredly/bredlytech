@@ -10,20 +10,21 @@ import Hero from "@/components/Hero";
 import ServiceBento from "@/components/ServiceBento";
 import ProjectCard from "@/components/ProjectCard";
 import ScrollReveal from "@/components/ScrollReveal";
-import { SITE_URL } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo";
 import { getFeaturedProjects } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
-  title: "Bredly Technologies LLC — Software & AI Agency",
-  description:
-    "We build powerful software and AI solutions for modern businesses. Custom web apps, SaaS platforms, and digital experiences that scale.",
-  alternates: { canonical: SITE_URL },
-  openGraph: {
-    url: SITE_URL,
+  // Titre complet sans le gabarit « | Bredly Technologies ».
+  ...pageMetadata({
     title: "Bredly Technologies LLC — Software & AI Agency",
     description:
+      "We build powerful software and AI solutions for modern businesses. Custom web apps, SaaS platforms, and digital experiences that scale.",
+    path: "",
+    shareTitle: "Bredly Technologies LLC — Software & AI Agency",
+    shareDescription:
       "Custom web apps, SaaS platforms, and digital experiences that scale.",
-  },
+  }),
+  title: { absolute: "Bredly Technologies LLC — Software & AI Agency" },
 };
 
 const whyUs = [

@@ -1,14 +1,19 @@
-/** URL publique du site (SEO, sitemap, JSON-LD). Surchargable via NEXT_PUBLIC_SITE_URL. */
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://bredlytech.com";
+/**
+ * URL publique du site (SEO, aperçus réseaux sociaux, sitemap, JSON-LD).
+ * Priorité : NEXT_PUBLIC_SITE_URL → domaine de production Vercel
+ * (VERCEL_PROJECT_PRODUCTION_URL, suit automatiquement un futur domaine perso)
+ * → bredlytech.vercel.app.
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://bredlytech.vercel.app")
+).replace(/\/$/, "");
 
 export const SITE_NAME = "Bredly Technologies LLC";
 
 export const SITE_DESCRIPTION =
   "Software & AI agency building custom web apps, SaaS platforms, and AI-powered digital experiences for modern businesses.";
 
-/**
- * Chemin public pour l’image de partage Open Graph / Twitter (fichier à placer dans `public/`, ex. `public/og.png`).
- * Utilisé par les métadonnées des pages ; sans fichier, les réseaux n’affichent pas d’aperçu image.
- */
-export const OG_SHARE_IMAGE_PATH = "/og.png";
+export const TWITTER_HANDLE = "@carlbredlyai";

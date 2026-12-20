@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "db:setup": "node scripts/db-setup.mjs"
+    "db:setup": "node scripts/db-setup.mjs",
+    "og:generate": "node -r sucrase/register/tsx scripts/og-images.tsx"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
